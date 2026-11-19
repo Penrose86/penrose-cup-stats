@@ -367,27 +367,32 @@
     }
     let label = "";
     if (show) {
-      label = `${confirmed ? "QUALIFICATION LINE" : "PROVISIONAL QUALIFICATION LINE"} — TOP ${cutoff} PROGRESS`;
+      label = confirmed
+        ? `CONFIRMED QUALIFICATION LINE — TOP ${cutoff} QUALIFIED`
+        : `PROVISIONAL QUALIFICATION LINE — TOP ${cutoff} PROGRESS`;
       if (tie) label += " · TIE AT CUTOFF — QUALIFICATION UNDECIDED";
     }
-    const dropZoneLabel = show && isGroupStage && !confirmed
-      ? (tie
-        ? "PROVISIONAL DROP ZONE — CUTOFF TIE UNRESOLVED"
-        : `PROVISIONAL DROP ZONE — ${rows.length - cutoff} TEAMS AT RISK`)
+    const dropZoneLabel = show && isGroupStage
+      ? confirmed
+        ? `ELIMINATED — ${rows.length - cutoff} TEAMS`
+        : (tie
+          ? "PROVISIONAL DROP ZONE — CUTOFF TIE UNRESOLVED"
+          : `PROVISIONAL DROP ZONE — ${rows.length - cutoff} TEAMS AT RISK`)
       : "";
     const qualifyingZoneLabel = show && isGroupStage
-      ? `CURRENTLY IN QUALIFYING POSITIONS${tie ? " — CUTOFF TIE UNRESOLVED" : ""}`
+      ? `${confirmed ? "QUALIFIED" : "CURRENTLY IN QUALIFYING POSITIONS"}${tie ? " — CUTOFF TIE UNRESOLVED" : ""}${confirmed ? ` — TOP ${cutoff}` : ""}`
       : "";
     return { cutoff, lineAfter: show ? lineAfter : null, tie, confirmed: show && confirmed, label, dropZoneLabel, qualifyingZoneLabel, isGroupStage };
   }
 
-  function eliminationNotice(group, stage = "Group Stage") {
+  function eliminationNotice(group, stage = "Group Stage", confirmed = false) {
     const stageKey = String(stage || "Group Stage").toLowerCase();
     const label = String(group || "Group A").toUpperCase();
     if (stageKey.includes("semi")) return `${label} — 2 TEAMS TO BE ELIMINATED`;
     if (stageKey.includes("knockout")) return `${label} — 3 TEAMS TO BE ELIMINATED`;
     if (stageKey.includes("final")) return `${label} — 5 TEAMS IN THE CHAMPIONSHIP RACE`;
-    return `${label} — ${label === "GROUP A" ? 6 : 9} TEAMS AT RISK`;
+    const count = label === "GROUP A" ? 6 : 9;
+    return `${label} — ${count} TEAMS ${confirmed ? "ELIMINATED" : "AT RISK"}`;
   }
 
   function raceTimeDisplay(value, timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone) {
