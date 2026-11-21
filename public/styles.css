@@ -282,6 +282,7 @@ td{font-size:13px;padding:12px 9px;color:#f0ede6}
 .next-race-flag-art{right:-.04em;top:-.34em;transform:none;font-size:clamp(210px,28vw,390px);line-height:1;opacity:.12;filter:saturate(.68);text-shadow:none}
 .next-race-country{display:block;margin-top:2px;color:#d8d2c4;font-size:.57em;font-weight:650;line-height:1.25}
 .team-name-label{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;vertical-align:middle}
+.team-badge{display:block;flex:0 0 30px;width:30px;height:30px;object-fit:contain;border-radius:4px}
 .team-name-accent{display:inline-block;flex:0 0 3px;width:3px;height:1.15em;border-radius:4px;background:#d8b36d;box-shadow:0 0 9px color-mix(in srgb,currentColor 24%,transparent)}
 .team-name-text{min-width:0;color:inherit}
 .team-accent-0{background:#d8b36d}.team-accent-1{background:#c58d69}.team-accent-2{background:#9aaa83}.team-accent-3{background:#7da6a1}.team-accent-4{background:#a69ac2}.team-accent-5{background:#c18a92}.team-accent-6{background:#b9a26c}.team-accent-7{background:#8f9cab}

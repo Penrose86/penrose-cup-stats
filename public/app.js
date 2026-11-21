@@ -1,4 +1,4 @@
-const DATA_URL = "data/penrose-stats.json?v=20261116-round-two-1";
+const DATA_URL = "data/penrose-stats.json?v=20261121-final-publication-1";
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const params = new URLSearchParams(location.search);
@@ -77,6 +77,43 @@ function countryName(countryCode) {
   catch (_error) { return ""; }
 }
 const TEAM_ACCENT_COUNT = 8;
+const TEAM_BADGES = {
+  "apex f1 league": "apex-f1-league.png",
+  "apex world series": "apex-world-series.jpg",
+  "crash bandicunts": "crash-bandicunts.png",
+  "dubby sim racing team": "dubby-sim-racing-team.png",
+  "dykons racing team": "dykons-racing-team.png",
+  "european virtual racing leagues": "european-virtual-racing-leagues.jpg",
+  "falcon motorsports": "falcon-motorsports.png",
+  "fast & curious": "fast-curious.jpg",
+  "friday f1 championship": "friday-f1-championship.png",
+  "frontier sim racing team": "frontier-sim-racing-team.jpg",
+  "global league racing": "global-league-racing.jpg",
+  "international world racing (iwr)": "international-world-racing-iwr.png",
+  "jurassic formula one team": "jurassic-formula-one-team.jpg",
+  "motorsport pinnacle racing team": "motorsport-pinnacle-racing-team.jpg",
+  "nordlys racing": "nordlys-racing.png",
+  "null point motorsports": "null-point-motorsports.png",
+  "paddock records racing": "paddock-records-racing.png",
+  "performance racing f1": "performance-racing-f1.png",
+  "project 44 motorsport": "project-44-motorsport.jpg",
+  "ptx racing series": "ptx-racing-series.jpg",
+  "quantum racing league": "quantum-racing-league.png",
+  "sfr f1 league": "sfr-f1-league.png",
+  "shake dat haas": "shake-dat-haas.png",
+  "supreme racing": "supreme-racing.jpg",
+  "t5 & inshallah": "t5-inshallah.png",
+  "tall wham athletic talent's": "tall-wham-athletic-talent-s.png",
+  "the bad boys": "the-bad-boys.png",
+  "ttdm racing": "ttdm-racing.png",
+  "vitesse racing league": "vitesse-racing-league.jpg",
+  "zypher esports team": "zypher-esports-team.png",
+  "feather racing 2.0": "feather-racing-2-0.png",
+  "nextgen formula league": "nextgen-formula-league.png",
+  "pulp f1 racing": "pulp-f1-racing.png",
+  "sidepod racing league": "sidepod-racing-league.png",
+  "realistic racing league": "realistic-racing-league.jpg",
+};
 function teamAccentIndex(teamKey, teamName = "") {
   const source = String(teamKey || teamName || "");
   let hash = 0;
@@ -85,7 +122,9 @@ function teamAccentIndex(teamKey, teamName = "") {
 }
 function teamNameMarkup(name, teamKey = "") {
   const accent = teamAccentIndex(teamKey, name);
-  return `<span class="team-name-label"><span class="team-name-accent team-accent-${accent}" aria-hidden="true"></span><span class="team-name-text">${esc(name || "—")}</span></span>`;
+  const badge = TEAM_BADGES[String(name || "").toLocaleLowerCase("en-GB")];
+  const badgeMarkup = badge ? `<img class="team-badge" src="assets/team-badges/${badge}" alt="" loading="lazy" decoding="async">` : `<span class="team-name-accent team-accent-${accent}" aria-hidden="true"></span>`;
+  return `<span class="team-name-label">${badgeMarkup}<span class="team-name-text">${esc(name || "—")}</span></span>`;
 }
 function time(ms) {
   if (!Number.isFinite(Number(ms)) || Number(ms) <= 0) return "—";
@@ -241,7 +280,7 @@ function nextRacePrimaryMarkup(next, configured = {}) {
     ? `<span class="next-race-circuit">${esc(circuitName)}${country ? `<small class="next-race-country">${esc(country)}</small>` : ""}</span>`
     : `<span class="next-race-circuit">Circuit to be announced</span>`;
   const groupTimes = { ...(next.groupStartTimes || {}), ...(configured.groupStartTimeLabels || {}) };
-  return `<div class="next-race-primary">${circuit}<span class="next-race-date">${esc(fullRaceDate(next.date || configured.date))}</span></div><div class="next-race-start-times"><div><span>GROUP A</span><div class="start-time-stack">${raceStartMarkup(groupTimes["Group A"])}</div></div><div><span>GROUP B</span><div class="start-time-stack">${raceStartMarkup(groupTimes["Group B"])}</div></div></div>`;
+  return `<div class="next-race-primary">${circuit}<span class="next-race-date">${esc(configured.dateLabel || fullRaceDate(next.date || configured.date))}</span></div><div class="next-race-start-times"><div><span>GROUP A</span><div class="start-time-stack">${raceStartMarkup(groupTimes["Group A"])}</div></div><div><span>GROUP B</span><div class="start-time-stack">${raceStartMarkup(groupTimes["Group B"])}</div></div></div>`;
 }
 function nextRaceCard() {
   const next = sourceData.nextRace || { available: false, title: "TBA" };
