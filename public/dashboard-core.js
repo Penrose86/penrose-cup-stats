@@ -1,10 +1,11 @@
 (() => {
   function eventsForScope(data, scope) {
     const groupStage = (event) => event.stage === "Group A Pot" || event.stage === "Group B Pot";
+    const laterStage = (event) => ["Knockout", "Semi-Final", "Final"].includes(event.stage);
     if (scope === "preliminary") return data.events.filter((event) => event.stage === "Placement Race");
-    if (scope === "group-a") return data.events.filter((event) => event.stage === "Placement Race" || event.stage === "Group A Pot" || (event.calendarGroup === "Group A" && groupStage(event)));
-    if (scope === "group-b") return data.events.filter((event) => event.stage === "Placement Race" || event.stage === "Group B Pot" || (event.calendarGroup === "Group B" && groupStage(event)));
-    if (scope === "overall") return data.events.filter((event) => event.stage === "Placement Race" || groupStage(event));
+    if (scope === "group-a") return data.events.filter((event) => event.stage === "Placement Race" || event.stage === "Group A Pot" || (event.calendarGroup === "Group A" && (groupStage(event) || laterStage(event))));
+    if (scope === "group-b") return data.events.filter((event) => event.stage === "Placement Race" || event.stage === "Group B Pot" || (event.calendarGroup === "Group B" && (groupStage(event) || laterStage(event))));
+    if (scope === "overall") return data.events.filter((event) => event.stage === "Placement Race" || groupStage(event) || laterStage(event));
     return [];
   }
 
@@ -385,6 +386,20 @@
     return { cutoff, lineAfter: show ? lineAfter : null, tie, confirmed: show && confirmed, label, dropZoneLabel, qualifyingZoneLabel, isGroupStage };
   }
 
+  function potQualificationBoundary(pot) {
+    const rows = pot.teams || [];
+    const cutoff = Number(pot.advancementCutoff);
+    const ranked = rows.length > 0 && rows.every((row) => row.position != null && row.totalPoints != null);
+    const tie = Boolean(ranked && cutoff > 0 && rows.length > cutoff
+      && Number(rows[cutoff - 1].totalPoints) === Number(rows[cutoff].totalPoints));
+    const show = Boolean(ranked && cutoff > 0 && rows.length > cutoff);
+    const confirmed = pot.advancementStatus === "FINAL" && pot.advancementConfirmed === true;
+    return {
+      cutoff, tie, lineAfter: show ? cutoff : null,
+      label: tie ? `${confirmed ? "CONFIRMED" : "PROVISIONAL"} QUALIFICATION LINE — CUTOFF TIE · MANUAL REVIEW` : `${confirmed ? "CONFIRMED" : "PROVISIONAL"} QUALIFICATION LINE`,
+    };
+  }
+
   function eliminationNotice(group, stage = "Group Stage", confirmed = false) {
     const stageKey = String(stage || "Group Stage").toLowerCase();
     const label = String(group || "Group A").toUpperCase();
@@ -428,5 +443,5 @@
     }
   }
 
-  globalThis.PenroseCore = { eventsForScope, select, leaderboard, cumulative, comparableCumulative, raceBreakdown, positionsGained, teams, qualificationBoundary, eliminationNotice, raceTimeDisplay };
+  globalThis.PenroseCore = { eventsForScope, select, leaderboard, cumulative, comparableCumulative, raceBreakdown, positionsGained, teams, qualificationBoundary, potQualificationBoundary, eliminationNotice, raceTimeDisplay };
 })();

@@ -35,7 +35,7 @@ PUBLIC_FILES = (
     "data/penrose-stats.json",
     "assets/penrose-cup.png",
     "assets/penrose-cup-banner.png",
-    "assets/penrose-cup-prize-breakdown.png",
+    "assets/prize745.png",
     "assets/team-badges/apex-f1-league.png",
     "assets/team-badges/apex-world-series.jpg",
     "assets/team-badges/crash-bandicunts.png",
