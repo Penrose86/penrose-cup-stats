@@ -349,11 +349,19 @@
     // Group standings become useful for a provisional drop zone as soon as a
     // complete Race 1 table can be ranked. Race 2 then uses combined totals.
     const boundaryReached = isGroupStage ? race1?.captured === true : (standings.resultsCaptured ?? ranked);
-    const tie = cutoff != null && cutoff > 0 && ranked && rows.length > cutoff
+    const pointsTie = cutoff != null && cutoff > 0 && ranked && rows.length > cutoff
       && rows[cutoff - 1].totalPoints != null
       && rows[cutoff].totalPoints != null
       && Number(rows[cutoff - 1].totalPoints) === Number(rows[cutoff].totalPoints);
-    const confirmed = !tie && (standings.eliminationConfirmed === true || standings.qualificationConfirmed === true);
+    const isSemiFinal = stage.includes("semi");
+    const countbackTie = !isSemiFinal || (
+      Number(rows[cutoff - 1]?.countbackWins || 0) === Number(rows[cutoff]?.countbackWins || 0)
+      && Number(rows[cutoff - 1]?.countbackSeconds || 0) === Number(rows[cutoff]?.countbackSeconds || 0)
+    );
+    const tie = pointsTie && countbackTie;
+    const confirmed = !tie && (isSemiFinal
+      ? (standings.advancementConfirmed === true || standings.qualificationConfirmed === true) && standings.stageStatus === "GREEN — FINAL"
+      : standings.eliminationConfirmed === true || standings.qualificationConfirmed === true);
     const show = Boolean(cutoff != null && cutoff > 0 && ranked && boundaryReached && rows.length > cutoff);
     // If the cutoff is tied, keep tied teams together and put the visual line
     // after the tied block. The warning remains explicit that progression is
@@ -369,19 +377,25 @@
     let label = "";
     if (show) {
       label = confirmed
-        ? `CONFIRMED QUALIFICATION LINE — TOP ${cutoff} QUALIFIED`
+        ? isSemiFinal
+          ? `QUALIFICATION LINE — TOP ${cutoff} QUALIFIED FOR THE GRAND FINAL`
+          : `CONFIRMED QUALIFICATION LINE — TOP ${cutoff} QUALIFIED`
         : `PROVISIONAL QUALIFICATION LINE — TOP ${cutoff} PROGRESS`;
       if (tie) label += " · TIE AT CUTOFF — QUALIFICATION UNDECIDED";
     }
-    const dropZoneLabel = show && isGroupStage
+    const dropZoneLabel = show && (isGroupStage || isSemiFinal)
       ? confirmed
-        ? `ELIMINATED — ${rows.length - cutoff} TEAMS`
+        ? isSemiFinal
+          ? `ELIMINATION ZONE — ${rows.length - cutoff} TEAMS ELIMINATED`
+          : `ELIMINATED — ${rows.length - cutoff} TEAMS`
         : (tie
           ? "PROVISIONAL DROP ZONE — CUTOFF TIE UNRESOLVED"
           : `PROVISIONAL DROP ZONE — ${rows.length - cutoff} TEAMS AT RISK`)
       : "";
-    const qualifyingZoneLabel = show && isGroupStage
-      ? `${confirmed ? "QUALIFIED" : "CURRENTLY IN QUALIFYING POSITIONS"}${tie ? " — CUTOFF TIE UNRESOLVED" : ""}${confirmed ? ` — TOP ${cutoff}` : ""}`
+    const qualifyingZoneLabel = show && (isGroupStage || isSemiFinal)
+      ? isSemiFinal
+        ? `${confirmed ? "QUALIFIED FOR THE GRAND FINAL" : "CURRENTLY IN QUALIFYING POSITIONS"} — TOP ${cutoff}${tie ? " — CUTOFF TIE UNRESOLVED" : ""}`
+        : `${confirmed ? "QUALIFIED" : "CURRENTLY IN QUALIFYING POSITIONS"}${tie ? " — CUTOFF TIE UNRESOLVED" : ""}${confirmed ? ` — TOP ${cutoff}` : ""}`
       : "";
     return { cutoff, lineAfter: show ? lineAfter : null, tie, confirmed: show && confirmed, label, dropZoneLabel, qualifyingZoneLabel, isGroupStage };
   }
@@ -403,7 +417,7 @@
   function eliminationNotice(group, stage = "Group Stage", confirmed = false) {
     const stageKey = String(stage || "Group Stage").toLowerCase();
     const label = String(group || "Group A").toUpperCase();
-    if (stageKey.includes("semi")) return `${label} — 2 TEAMS TO BE ELIMINATED`;
+    if (stageKey.includes("semi")) return `${label} — 3 TEAMS TO BE ELIMINATED`;
     if (stageKey.includes("knockout")) return `${label} — 3 TEAMS TO BE ELIMINATED`;
     if (stageKey.includes("final")) return `${label} — 5 TEAMS IN THE CHAMPIONSHIP RACE`;
     const count = label === "GROUP A" ? 6 : 9;

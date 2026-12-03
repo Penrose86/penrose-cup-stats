@@ -23,6 +23,7 @@ BUILD = ROOT / ".pages-build"
 PUBLIC_FILES = (
     "index.html",
     "statistics.html",
+    "mvps.html",
     "preliminary.html",
     "group-a.html",
     "group-b.html",

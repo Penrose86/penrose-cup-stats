@@ -146,6 +146,7 @@ function detailUrl(target = scope) { return `race-details.html?stage=${encodeURI
 function baseShell() {
   $$(".main-nav a").forEach((link) => {
     const current = page === "home" ? link.dataset.pageLink === "home"
+      : page === "mvps" ? link.dataset.pageLink === "mvps"
       : page === "details" ? link.dataset.pageLink === "details" && location.pathname.endsWith("race-details.html")
       : link.dataset.scopeLink === scope;
     link.classList.toggle("active", current);
@@ -244,6 +245,13 @@ function penaltyTime(seconds) {
   return `${Number(seconds).toLocaleString("en-GB", { maximumFractionDigits: 3 })}s`;
 }
 function nextRaceSetupMarkup(next, configured = {}) {
+  if (Array.isArray(configured.weekendSections)) {
+    const sections = configured.weekendSections.map((section) => `<section class="next-race-detail-group"><h3>${esc(section.title)}</h3><dl>${section.items.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl></section>`).join("");
+    const prizes = Array.isArray(configured.championshipPrizes)
+      ? `<section class="next-race-prizes"><h3>CHAMPIONSHIP PRIZE</h3><ul>${configured.championshipPrizes.map(([label, value]) => `<li><span>${esc(label)}</span><strong>${esc(value)}</strong></li>`).join("")}</ul></section>`
+      : "";
+    return `<div class="next-race-grand-final-details">${sections}${prizes}</div>`;
+  }
   const sprintSettings = next.sprint === "Yes"
     ? `Yes${next.sprintType ? ` · ${next.sprintType}` : ""}` : next.sprint;
   const setup = [
@@ -307,7 +315,7 @@ function nextRaceCard() {
     ? `${primaryMarkup}${setupMarkup}`
     : `${primaryMarkup}<p class="next-race-tba">${configured.circuit ? "Race date has not been announced." : "Circuit and race date will appear when recorded in Race Director."}</p>${setupMarkup}`;
   const remaining = configured.remainingSundaysNotice ? `<p class="next-race-remaining">${esc(configured.remainingSundaysNotice.toUpperCase())}</p>` : "";
-  return `<section class="next-race-card next-race-hero${countryClass}">${flagArt}<div class="next-race-copy"><span class="race-panel-overline">PENROSE CUP — NEXT RACE</span>${wildcardAnnouncement}${weekendNotice}<p class="next-race-round">${esc(roundLabel)}</p><h2>${esc(mainTitle)}</h2>${bodyMarkup}${remaining}</div></section>`;
+  return `<section class="next-race-card next-race-hero${countryClass}">${flagArt}<div class="next-race-copy"><span class="race-panel-overline">${esc(configured.panelOverline || "PENROSE CUP — NEXT RACE")}</span>${wildcardAnnouncement}${weekendNotice}<p class="next-race-round">${esc(roundLabel)}</p><h2>${esc(mainTitle)}</h2>${bodyMarkup}${remaining}</div></section>`;
 }
 function prizePoolTotal() {
   const amount = Number(window.PENROSE_SITE_CONFIG?.prizePoolTotalGBP);
@@ -661,15 +669,17 @@ function laterStageStandings(group, stage, includeSelector = true) {
   if (stage === "Knockout") return knockoutPotStandings(group, standings, selector);
   const rounds = standings.rounds || [];
   const boundary = window.PenroseCore.qualificationBoundary({ ...standings, competitionStage: stage });
+  const semiFinalConfirmed = stage === "Semi-Final" && standings.advancementConfirmed === true && standings.stageStatus === "GREEN — FINAL";
   const columns = 3 + rounds.length + (groupB ? 2 : 1);
+  const qualificationInfo = semiFinalConfirmed
+    ? `<details class="qualification-info"><summary aria-label="Show qualification explanation" title="Qualification rule"><span aria-hidden="true">i</span></summary><div class="qualification-info-text"><strong>Semi-Final qualification</strong><p>The top five teams in each group qualify for the Grand Final. The bottom three are eliminated. Group Stage and Knockout points do not carry into this stage.</p></div></details>`
+    : "";
   const roundHeaders = rounds.map((round) => `<th title="Round ${round.raceNumber} Points">R${Number(round.raceNumber)}</th>`).join("");
   const rows = standings.teams.map((team, index) => {
     const rank = team.position ?? "—";
     const zoneHeading = index === 0 && boundary.qualifyingZoneLabel
       ? `<tr class="standings-zone-heading qualifying-zone-heading"><td colspan="${columns}">${esc(boundary.qualifyingZoneLabel)}</td></tr>` : "";
-    const dropLabel = boundary.tie
-      ? "PROVISIONAL DROP ZONE — CUTOFF TIE UNRESOLVED"
-      : `PROVISIONAL DROP ZONE — ${Math.max(0, standings.teams.length - (standings.advancementCutoff || 0))} TEAMS AT RISK`;
+    const dropLabel = boundary.dropZoneLabel || "";
     const dropHeading = boundary.lineAfter === index
       ? `<tr class="standings-zone-heading drop-zone-heading"><td colspan="${columns}"><strong>${esc(dropLabel)}</strong></td></tr>` : "";
     const points = rounds.map((round) => {
@@ -680,15 +690,22 @@ function laterStageStandings(group, stage, includeSelector = true) {
     const total = team.totalPoints == null ? "—" : Number(team.totalPoints).toLocaleString("en-GB");
     const minimumIcon = team.totalPoints === 0 && Number(team.uncappedTotal) < 0
       ? minimumPointsIcon({ ...team, race1Points: team.earnedPoints, race2Points: 0 }, group) : "";
-    const row = `${zoneHeading}${dropHeading}<tr><td class="rank">${esc(rank)}</td><td class="group-team-name">${teamNameMarkup(team.name, team.key)}</td>${points}${deduction(team.ppDeductions, "pp-deduction-points")}${groupB ? deduction(team.driverComplianceDeductions, "compliance-deduction-points") : ""}<td class="lap-time">${total}${minimumIcon}</td></tr>${boundary.lineAfter === index + 1 ? `<tr class="elimination-divider"><td colspan="${columns}"><span class="qualification-rule"></span><strong>${esc(boundary.label)}</strong>${boundary.tie ? " · CUTOFF TIE UNRESOLVED" : ""}</td></tr>` : ""}`;
+    const boundaryInfo = boundary.lineAfter === index + 1 ? qualificationInfo : "";
+    const row = `${zoneHeading}${dropHeading}<tr><td class="rank">${esc(rank)}</td><td class="group-team-name">${teamNameMarkup(team.name, team.key)}</td>${points}${deduction(team.ppDeductions, "pp-deduction-points")}${groupB ? deduction(team.driverComplianceDeductions, "compliance-deduction-points") : ""}<td class="lap-time">${total}${minimumIcon}</td></tr>${boundary.lineAfter === index + 1 ? `<tr class="elimination-divider"><td colspan="${columns}"><div class="qualification-line-content"><strong>${esc(boundary.label)}${boundary.tie ? " · CUTOFF TIE UNRESOLVED" : ""}</strong>${boundaryInfo}</div></td></tr>` : ""}`;
     return row;
   }).join("");
   const tie = boundary.tie ? '<p class="group-stage-alert">Tie at the advancement cutoff; progression is undecided.</p>' : "";
   const headers = `${roundHeaders}${standingsHeading("PP", PP_TOOLTIP, PP_TOOLTIP_TITLE, true, "pp-conversion")}${groupB ? standingsHeading("DC", DC_TOOLTIP, DC_TOOLTIP_TITLE, true) : ""}${standingsHeading("TOTAL", "Total Championship Points After Deductions")}`;
-  const stageNote = stage === "Final"
+  const stageNote = semiFinalConfirmed
+    ? "Semi-Final results are final. The top five teams in each group qualify for the Grand Final; points reset to zero for this stage."
+    : stage === "Final"
     ? "Final positions determine the group champion; results remain provisional until advancement is confirmed."
     : "Points reset to zero for this stage. No points are carried forward.";
-  return `${selector}<section class="group-stage-section later-stage-section"><div class="group-standings-heading"><h2>${esc(group.toUpperCase())} — ${esc(stage.toUpperCase())} STANDINGS</h2><span class="group-stage-status">${esc(standings.stageStatus)}</span></div><p class="stage-reset-note">${esc(stageNote)}</p>${!standings.resultsCaptured ? '<p class="later-stage-awaiting">Awaiting Race Director results.</p>' : ""}${tie}<div class="group-standings-card${groupB ? " group-b-standings-card" : ""}"><table class="group-standings-table${groupB ? " group-b-standings-table" : ""}"><thead><tr><th>POS</th><th>TEAM</th>${headers}</tr></thead><tbody>${rows}</tbody></table></div>${standings.validationIssues?.length ? `<details class="stage-validation-note"><summary>Race Director data validation</summary><ul>${standings.validationIssues.map((issue) => `<li>${esc(issue)}</li>`).join("")}</ul></details>` : ""}</section>`;
+  const semiFinalBanner = semiFinalConfirmed
+    ? `<div class="round-ticket-status round-ticket-status-complete semi-final-confirmation" role="status"><span aria-hidden="true">🟢</span> ${esc(group.toUpperCase())} SEMI-FINAL — GREEN — FINAL · ALL STEWARDING TICKETS AND APPEALS RESOLVED</div>`
+    : "";
+  const statusClass = semiFinalConfirmed ? "group-stage-status group-stage-status-final" : "group-stage-status";
+  return `${selector}<section class="group-stage-section later-stage-section"><div class="group-standings-heading"><h2>${esc(group.toUpperCase())} — ${esc(stage.toUpperCase())} STANDINGS</h2><span class="${statusClass}">${esc(standings.stageStatus)}</span></div>${semiFinalBanner}<p class="stage-reset-note">${esc(stageNote)}</p>${!standings.resultsCaptured ? '<p class="later-stage-awaiting">Awaiting Race Director results.</p>' : ""}${tie}<div class="group-standings-card${groupB ? " group-b-standings-card" : ""}"><table class="group-standings-table${groupB ? " group-b-standings-table" : ""}"><thead><tr><th>POS</th><th>TEAM</th>${headers}</tr></thead><tbody>${rows}</tbody></table></div>${standings.validationIssues?.length ? `<details class="stage-validation-note"><summary>Race Director data validation</summary><ul>${standings.validationIssues.map((issue) => `<li>${esc(issue)}</li>`).join("")}</ul></details>` : ""}</section>`;
 }
 function knockoutPotStandings(group, standings, selector = "") {
   const groupB = group === "Group B";
@@ -737,6 +754,8 @@ function groupPageStandings(group) {
     : laterStageStandings(group, COMPETITION_STAGE);
 }
 function currentStageLabel(stage) {
+  const configuredLabel = window.PENROSE_SITE_CONFIG?.currentStageDisplayLabel;
+  if (configuredLabel) return String(configuredLabel).toUpperCase();
   return stage === "Group Stage" ? "GROUP STAGE (RACES 1 & 2)" : String(stage || "Group Stage").toUpperCase();
 }
 function homepageStageStandings() {
@@ -786,6 +805,57 @@ function mainPageContent() {
 }
 function homePageContent() {
   return `${openingHero()}${nextRaceCard()}${homepageStageStandings()}${prizeBreakdownSection()}`;
+}
+function mvpGroupStats(group) {
+  const groupByDriver = new Map((sourceData.drivers || []).map((driver) => [driver.key, driver.group]));
+  const stats = new Map();
+  const getStats = (entry) => {
+    if (groupByDriver.get(entry.driverKey) !== group) return null;
+    if (!stats.has(entry.driverKey)) stats.set(entry.driverKey, {
+      key: entry.driverKey, driver: entry.driver, teams: new Set(), starts: 0,
+      points: 0, wins: 0, seconds: 0, thirds: 0, podiums: 0, fastestLaps: 0,
+    });
+    return stats.get(entry.driverKey);
+  };
+  for (const entry of sourceData.sessionEntries || []) {
+    if (entry.session !== "Main Race" || entry.raceParticipated !== true) continue;
+    const row = getStats(entry);
+    if (!row) continue;
+    row.teams.add(entry.team);
+    row.starts += 1;
+    row.points += Number(entry.racePoints) || 0;
+    const position = Number(entry.finishPosition);
+    if (entry.raceStatus === "Finished" && [1, 2, 3].includes(position)) {
+      row.podiums += 1;
+      if (position === 1) row.wins += 1;
+      else if (position === 2) row.seconds += 1;
+      else row.thirds += 1;
+    }
+  }
+  const bestLapsBySession = new Map();
+  for (const lap of sourceData.bestLaps || []) {
+    if (lap.session !== "Main Race" || !Number.isFinite(Number(lap.milliseconds))) continue;
+    if (!bestLapsBySession.has(lap.sessionKey)) bestLapsBySession.set(lap.sessionKey, []);
+    bestLapsBySession.get(lap.sessionKey).push(lap);
+  }
+  for (const laps of bestLapsBySession.values()) {
+    const fastest = Math.min(...laps.map((lap) => Number(lap.milliseconds)));
+    for (const lap of laps) {
+      if (Number(lap.milliseconds) !== fastest) continue;
+      const row = stats.get(lap.driverKey);
+      if (row) row.fastestLaps += 1;
+    }
+  }
+  return [...stats.values()].sort((a, b) => b.points - a.points || b.podiums - a.podiums || b.wins - a.wins || b.fastestLaps - a.fastestLaps || a.driver.localeCompare(b.driver, "en", { sensitivity: "base" }));
+}
+function mvpGroupTable(group) {
+  const rows = mvpGroupStats(group);
+  const total = (key) => rows.reduce((sum, row) => sum + row[key], 0);
+  const tableRows = rows.map((row, index) => `<tr><td class="rank">${String(index + 1).padStart(2, "0")}</td><td class="mvp-driver-name">${esc(row.driver)}</td><td class="mvp-team-list">${esc([...row.teams].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).join(" · "))}</td><td>${row.starts}</td><td class="lap-time">${row.points.toLocaleString("en-GB")}</td><td>${row.wins}</td><td>${row.seconds}</td><td>${row.thirds}</td><td>${row.podiums}</td><td>${row.fastestLaps}</td></tr>`).join("");
+  return `<section class="section-block mvp-group-section"><div class="section-heading"><div><p class="eyebrow">${esc(group)} · DRIVER AWARDS</p><h2>${esc(group)} <em>MVP standings</em></h2></div><p class="section-note">${rows.length} drivers · ${total("points").toLocaleString("en-GB")} race points · ${total("podiums")} podiums · ${total("fastestLaps")} fastest laps</p></div><div class="mvp-table-card"><div class="table-scroll"><table class="mvp-table"><thead><tr><th>Rank</th><th>Driver</th><th>Team(s)</th><th>Starts</th><th>Points</th><th>Wins</th><th>2nd</th><th>3rd</th><th>Podiums</th><th>Fastest laps</th></tr></thead><tbody>${tableRows}</tbody></table></div></div></section>`;
+}
+function mvpsPageContent() {
+  return `${hero(titleMarkup("MVP's"), "CUP-WIDE DRIVER LEADERBOARD", "Driver points, podiums and fastest laps across the Penrose Cup.")}<section id="statistics" class="mvp-page-note"><p>Placement / preliminary rounds are included. Points are individual Main Race points; qualifying points and team-level PP/DC deductions are not assigned to drivers. Drivers without a saved Group A or Group B identity are omitted from these group tables.</p></section>${mvpGroupTable("Group A")}${mvpGroupTable("Group B")}`;
 }
 function formatLapCell(lap) {
   if (!lap) return "—";
@@ -1022,6 +1092,9 @@ function renderFromStatistics(json) {
   if (page === "home") {
     document.title = "Penrose Cup · Home";
     $("#page-content").innerHTML = homePageContent();
+  } else if (page === "mvps") {
+    document.title = "MVP's · Penrose Cup Statistics";
+    $("#page-content").innerHTML = mvpsPageContent();
   } else if (page === "details") {
     document.title = "Driver Data · Penrose Cup Statistics";
     $("#page-content").innerHTML = detailsContent();

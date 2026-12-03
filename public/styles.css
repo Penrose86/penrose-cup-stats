@@ -476,3 +476,38 @@ body[data-page="home"] .home-group-standings-grid .group-standings-table td.grou
 .round-ticket-status-final{color:#b8efc6;background:rgba(36,127,66,.2);border:1px solid rgba(91,205,126,.55)}.prize-breakdown-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;max-width:1000px;margin:0 auto;padding:0;list-style:none;border-top:1px solid rgba(226,193,121,.2)}.prize-breakdown-list li{display:flex;justify-content:space-between;gap:16px;padding:13px 5px;border-bottom:1px solid rgba(226,193,121,.14);color:#eee8da;font-size:14px}.prize-breakdown-list strong{flex:none;color:#f4d58e;font-variant-numeric:tabular-nums}.prize-breakdown-review{max-width:1000px;margin:18px auto 0;padding:13px 15px;border:1px solid rgba(226,193,121,.25);border-radius:12px;background:rgba(216,179,109,.06);color:#e8d3a2;font-size:13px;line-height:1.5}.next-race-remaining{margin-top:12px!important;color:#f4d58e!important;font-weight:800!important;letter-spacing:.06em;text-transform:uppercase}.knockout-pot small{color:var(--gold)}@media(max-width:620px){.prize-breakdown-list{grid-template-columns:1fr}.prize-breakdown-list li{font-size:13px}}
 
 .prize-breakdown-figure{width:100%;max-width:1200px;margin:0 auto}.prize-breakdown-image{width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}
+
+.countback-standings-card{overflow:visible}.elimination-divider .qualification-line-content{position:relative;display:flex;align-items:center;justify-content:center;min-height:24px;padding:0 28px}.elimination-divider .qualification-line-content>strong{display:block;width:100%;text-align:center}.qualification-info{position:absolute;top:50%;right:2px;transform:translateY(-50%);z-index:45}.qualification-info>summary{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;cursor:pointer;list-style:none;border:1px solid rgba(226,193,121,.75);border-radius:50%;background:rgba(216,179,109,.08);color:#f4d58e;font:700 12px/1 var(--sans)}.qualification-info>summary::-webkit-details-marker{display:none}.qualification-info-text{position:absolute;top:calc(100% + 8px);right:0;z-index:50;width:min(320px,78vw);padding:13px 15px;border:1px solid rgba(226,193,121,.52);border-radius:11px;background:#111514;color:#f2eee4;box-shadow:0 10px 28px rgba(0,0,0,.5);font:12px/1.5 var(--sans);letter-spacing:normal;text-align:left;text-transform:none;white-space:normal}.qualification-info-text strong{color:#f4d58e;font-size:13px}.qualification-info-text p{margin:6px 0 0}
+
+/* Grand Final announcement and completed Semi-Final confirmation. */
+.group-stage-status-final{color:#a9e0b5;background:rgba(32,105,57,.18);border:1px solid rgba(105,190,124,.45)}
+.semi-final-confirmation{width:100%;box-sizing:border-box;margin:0 0 12px;padding:12px 15px;font-size:clamp(11px,1.1vw,14px)}
+.semi-final-confirmation>span{color:#62d184}
+.next-race-hero.flag-ae::before{opacity:1;background-image:linear-gradient(90deg,rgba(5,7,8,.44),rgba(5,7,8,.7) 50%,rgba(5,7,8,.82)),linear-gradient(90deg,#ce1126 0 25%,transparent 25%),linear-gradient(180deg,#00732f 0 33.333%,#fff 33.333% 66.666%,#000 66.666% 100%);background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.next-race-grand-final-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(231,201,137,.22)}
+.next-race-detail-group,.next-race-prizes{min-width:0}
+.next-race-detail-group h3,.next-race-prizes h3{margin:0 0 9px;color:#f2d28b;font:800 12px/1.3 var(--sans);letter-spacing:.065em}
+.next-race-detail-group dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.next-race-detail-group dl>div{padding:10px 11px;border:1px solid rgba(231,201,137,.18);border-radius:10px;background:rgba(255,255,255,.035)}
+.next-race-detail-group dt{color:#ddca98;font:700 10px/1.35 var(--sans);letter-spacing:.04em}
+.next-race-detail-group dd{margin:4px 0 0;color:#fff8e9;font-size:15px;font-weight:800}
+.next-race-prizes{grid-column:1/-1}
+.next-race-prizes ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:0;padding:0;list-style:none;border-top:1px solid rgba(226,193,121,.2)}
+.next-race-prizes li{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid rgba(226,193,121,.14);color:#eee8da;font-size:14px}
+.next-race-prizes li strong{color:#f4d58e}
+@media(max-width:620px){.next-race-grand-final-details{grid-template-columns:1fr}.next-race-detail-group dl{gap:7px}.next-race-detail-group dl>div{padding:9px}.next-race-prizes ul{grid-template-columns:1fr}.semi-final-confirmation{line-height:1.45}}
+
+/* Driver MVP tables use the same broadcast cards and gold typography as the statistics pages. */
+.mvp-page-note{margin:-38px 0 44px;padding:15px 18px;border:1px solid rgba(211,173,104,.2);background:linear-gradient(145deg,rgba(19,21,20,.96),rgba(13,14,14,.96));color:var(--muted);font-size:12px}
+.mvp-page-note p{margin:0}
+.mvp-group-section{margin-top:32px}
+.mvp-table-card{border:1px solid var(--line);background:linear-gradient(150deg,#141615,#0d0f0f);padding:12px 16px}
+.mvp-table{min-width:970px}
+.mvp-table th{text-align:right}
+.mvp-table th:nth-child(1),.mvp-table th:nth-child(2),.mvp-table th:nth-child(3),.mvp-table td:nth-child(1),.mvp-table td:nth-child(2),.mvp-table td:nth-child(3){text-align:left}
+.mvp-table td{font-size:11px;text-align:right;white-space:nowrap}
+.mvp-table td.mvp-driver-name{font-weight:750;color:var(--white)}
+.mvp-table td.mvp-team-list{max-width:260px;color:var(--subtle);white-space:normal}
+.mvp-table td.lap-time{font-size:12px}
+.mvp-table tbody tr:first-child td.rank{color:var(--gold-bright);font-size:16px}
+@media(max-width:760px){.mvp-page-note{margin:-24px 0 30px;padding:13px}.mvp-table-card{padding:9px}.mvp-table{min-width:900px}.mvp-table td{font-size:12px}}
