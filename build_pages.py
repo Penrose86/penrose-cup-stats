@@ -34,9 +34,22 @@ PUBLIC_FILES = (
     "dashboard-core.js",
     "app.js",
     "data/penrose-stats.json",
+    "data/grand-final-team-assets.json",
     "assets/penrose-cup.png",
     "assets/penrose-cup-banner.png",
-    "assets/prize745.png",
+    "assets/penrose-cup-prize-breakdown.png",
+    "assets/championship-trophy.png",
+    "assets/prize765.png",
+    "assets/final-team-logos/crash-bandicunts.webp",
+    "assets/final-team-logos/feather-racing-2.0.webp",
+    "assets/final-team-logos/friday-f1-championship.webp",
+    "assets/final-team-logos/frontier-sim-racing-team.webp",
+    "assets/final-team-logos/nordlys-racing.webp",
+    "assets/final-team-logos/performance-racing-f1.webp",
+    "assets/final-team-logos/shake-dat-haas.webp",
+    "assets/final-team-logos/supreme-racing.webp",
+    "assets/final-team-logos/tall-wham-athletic-talents.webp",
+    "assets/final-team-logos/the-bad-boys.webp",
     "assets/team-badges/apex-f1-league.png",
     "assets/team-badges/apex-world-series.jpg",
     "assets/team-badges/crash-bandicunts.png",
@@ -112,6 +125,38 @@ def public_data_copy() -> bytes:
     # Game version is a fixed website label, not Race Director event data.
     # Drop the legacy captured value (F1 25) from the browser payload.
     data["nextRace"].pop("game", None)
+    # Keep approved standings and results while omitting internal approval and
+    # scoring notes from the public data payload.
+    for group in (data.get("stageStandings", {}).get("Final", {}) or {}).values():
+        if isinstance(group, dict):
+            group.pop("sprintScoring", None)
+            group.pop("finalApprovalFingerprint", None)
+            group.pop("sourceStatusNote", None)
+            group.pop("hasUnofficialResultSessions", None)
+            # Preserve sprint classifications while removing the export versus
+            # approved-points comparison that belongs to internal review.
+            for row in group.get("sprintResults", []) or []:
+                if isinstance(row, dict):
+                    row.pop("raceDirectorPoints", None)
+                    row.pop("correctedPoints", None)
+    meta = data.get("meta")
+    if isinstance(meta, dict):
+        meta.pop("sourceStatus", None)
+        meta.pop("sourceApproval", None)
+    coverage = data.get("coverage")
+    if isinstance(coverage, dict):
+        coverage.pop("statusNote", None)
+        coverage.pop("notMarkedOfficialResultSessions", None)
+        coverage.pop("officialFlagSetResultSessions", None)
+    for event in data.get("events", []) or []:
+        for session in event.get("sessions", []) or []:
+            if isinstance(session, dict):
+                session.pop("resultStatus", None)
+    for entry in data.get("sessionEntries", []) or []:
+        if isinstance(entry, dict):
+            # racePoints is the approved public value used by site statistics.
+            # The duplicate export field is retained only for internal audits.
+            entry.pop("raceDirectorPoints", None)
     audit_public_json(data)
     return (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
 
@@ -232,6 +277,15 @@ def build() -> list[str]:
         )
         if replacements != 1:
             raise ValueError("could not locate the statistics JSON URL for content-versioning")
+        assets_hash = hashlib.sha256((temp / "data/grand-final-team-assets.json").read_bytes()).hexdigest()[:16]
+        app_text, asset_replacements = re.subn(
+            r'(const FINAL_ASSETS_URL = "data/grand-final-team-assets\.json\?v=)[^\"]+(";)',
+            rf"\g<1>{assets_hash}\g<2>",
+            app_text,
+            count=1,
+        )
+        if asset_replacements != 1:
+            raise ValueError("could not locate the champions roster URL for content-versioning")
         app_path.write_text(app_text, encoding="utf-8")
 
         # Version page assets by content so manual public updates do not reuse

@@ -1,0 +1,194 @@
+{
+  "source": "Grand Final lineups in verified local snapshot",
+  "groups": {
+    "Shake Dat Haas": {
+      "members": [
+        "erniestr8mingin",
+        "[AMS] TibbeA33",
+        "[TTN] Franktank",
+        "Badman4life 🏆",
+        "cmac510",
+        "Dustybassoon244",
+        "DylWT20",
+        "Euanian_",
+        "Floris Strikey",
+        "Invade",
+        "julie",
+        "nightowl0208 🏆",
+        "oliverbroadford",
+        "Soul"
+      ],
+      "logoUrl": "https://jxbdozxcskbaoodoipsx.supabase.co/storage/v1/object/public/racecontrol-custom-team-artwork/c79d13553d5d4cd0ac14dc0a2c02b4a0/lineups/72180144871243be88a05da9b910a3e7/teams/31031d93aac34455ad496c6d30d37dbd/logo/39286d1bc4162815a731e862ed8b6432ab133dd6ccfc13b2ce861ac318a40ab3.webp",
+      "accent": "#1C9EFF",
+      "group": "Group A",
+      "carLiveryPath": null,
+      "logoPath": "assets/final-team-logos/shake-dat-haas.webp",
+      "registeredCount": 14,
+      "rosterSource": "https://server-dashboard.up.railway.app/cup/rosters"
+    },
+    "Nordlys Racing": {
+      "members": [
+        "Milan 🏆🏆🏆🏆",
+        "[AMS] Powertwan",
+        "[FVR] Luis Matijevic",
+        "BurzaJr",
+        "Drukarka345",
+        "FVR_Nardo",
+        "Shane (Head Steward) 🏆",
+        "Sloptic"
+      ],
+      "logoUrl": "https://jxbdozxcskbaoodoipsx.supabase.co/storage/v1/object/public/racecontrol-custom-team-artwork/c79d13553d5d4cd0ac14dc0a2c02b4a0/lineups/72180144871243be88a05da9b910a3e7/teams/6546d5e2dd924507afacf3e42784c938/logo/9662f8eb5d8b527621b1a1dfd87efad8f7105f2da4b4e71e8f4e07f1128215f5.webp",
+      "accent": "#57FF6E",
+      "group": "Group A",
+      "carLiveryPath": null,
+      "logoPath": "assets/final-team-logos/nordlys-racing.webp",
+      "registeredCount": 8,
+      "rosterSource": "https://server-dashboard.up.railway.app/cup/rosters"
+    },
+    "Supreme Racing": {
+      "members": [
+        "Sam M",
+        "Dirty shlaggy little burger",
+        "Josh",
+        "Lou",
+        "Mint",
+        "Wishingsiren",
+        "{FRT} CJM-GK"
+      ],
+      "logoUrl": "https://jxbdozxcskbaoodoipsx.supabase.co/storage/v1/object/public/racecontrol-custom-team-artwork/c79d13553d5d4cd0ac14dc0a2c02b4a0/lineups/72180144871243be88a05da9b910a3e7/teams/459235a03e624408935a17d39f8922a8/logo/3a30a6e7d57439f8830027258f56365791f31ecbddbb8653be04a5a07bdd190e.webp",
+      "accent": "#FFDF60",
+      "group": "Group A",
+      "carLiveryPath": null,
+      "logoPath": "assets/final-team-logos/supreme-racing.webp",
+      "registeredCount": 7,
+      "rosterSource": "https://server-dashboard.up.railway.app/cup/rosters"
+    },
+    "The Bad Boys": {
+      "members": [
+        "Caleb",
+        "Jack",
+        "JackHappyChamp",
+        "Mika Smit",
+        "Sam Wars 1856"
+      ],
+      "logoUrl": "https://jxbdozxcskbaoodoipsx.supabase.co/storage/v1/object/public/racecontrol-custom-team-artwork/c79d13553d5d4cd0ac14dc0a2c02b4a0/lineups/72180144871243be88a05da9b910a3e7/teams/0aebfcd7014641738c296dfc5cd2e23a/logo/ac217d97b8288d41ed01f1a6ffcb1c90eca9989a919cf1cd9650468b9e894d18.webp",
+      "accent": "#BDFFF6",
+      "group": "Group A",
+      "carLiveryPath": null,
+      "logoPath": "assets/final-team-logos/the-bad-boys.webp",
+      "registeredCount": 5,
+      "rosterSource": "https://server-dashboard.up.railway.app/cup/rosters"
+    },
+    "Crash BandiCunts": {
+      "members": [
+        "Sevy Jnr🏆",
+        "HellDr1v3r88",
+        "Kepa",
+        "Loomi",
+        "Maxi1407 🏆🏆🏆🏆",
+        "Pavlison 🏆",
+        "Richie Chappell",
+        "Speeddemon 🥇🏆"
+      ],
+      "logoUrl": "https://jxbdozxcskbaoodoipsx.supabase.co/storage/v1/object/public/racecontrol-custom-team-artwork/c79d13553d5d4cd0ac14dc0a2c02b4a0/lineups/72180144871243be88a05da9b910a3e7/teams/d5a2a4053dff475dbb75934e7b17abb8/logo/ef29f8a6b8a01bab39e26bcfbaff8efdfc3c07618dbf322c25e50dba2c704af1.webp",
+      "accent": "#FF6B7A",
+      "group": "Group A",
+      "carLiveryPath": null,
+      "logoPath": "assets/final-team-logos/crash-bandicunts.webp",
+      "registeredCount": 8,
+      "rosterSource": "https://server-dashboard.up.railway.app/cup/rosters"
+    },
+    "Frontier Sim Racing Team": {
+      "members": [
+        "thermal",
+        "7ero",
+        "Charlie_",
+        "Cory",
+        "CubbyJnr7830",
+        "Eddie",
+        "Tornado"
+      ],
+      "logoUrl": "https://jxbdozxcskbaoodoipsx.supabase.co/storage/v1/object/public/racecontrol-custom-team-artwork/c79d13553d5d4cd0ac14dc0a2c02b4a0/lineups/f6d24785e92747739c752559b847ea9c/teams/8029d3e2d1ea414d84fca212a0c26e23/logo/30f080f0770e3ad86ffbc6d7ac28c1942063a7acb2bae5ebd335486436ea3942.webp",
+      "accent": "#FFFAE9",
+      "group": "Group B",
+      "carLiveryPath": null,
+      "logoPath": "assets/final-team-logos/frontier-sim-racing-team.webp",
+      "registeredCount": 7,
+      "rosterSource": "https://server-dashboard.up.railway.app/cup/rosters"
+    },
+    "Friday F1 Championship": {
+      "members": [
+        "Danno132",
+        "AD4M F13",
+        "benjowarrior10",
+        "Hicks_46",
+        "JediGamer46",
+        "KaelCaddens",
+        "Lockyer5522",
+        "richard55005",
+        "smallgirl",
+        "Starsorphan6 🏆( Comms)",
+        "yourrobbie1985"
+      ],
+      "logoUrl": "https://jxbdozxcskbaoodoipsx.supabase.co/storage/v1/object/public/racecontrol-custom-team-artwork/c79d13553d5d4cd0ac14dc0a2c02b4a0/lineups/f6d24785e92747739c752559b847ea9c/teams/95099474d1e24f6495a33351ccb2efab/logo/21c57c6e9543d54934e0b0842884bcb7d6953ed1d1516c9e8e6e6061bdc4b949.webp",
+      "accent": "#FF6B7A",
+      "group": "Group B",
+      "carLiveryPath": null,
+      "logoPath": "assets/final-team-logos/friday-f1-championship.webp",
+      "registeredCount": 11,
+      "rosterSource": "https://server-dashboard.up.railway.app/cup/rosters"
+    },
+    "Performance Racing F1": {
+      "members": [
+        "AMS Godwin",
+        "ARR Vice",
+        "Axel",
+        "Dystopian",
+        "FuseDemon2",
+        "Trappy"
+      ],
+      "logoUrl": "https://jxbdozxcskbaoodoipsx.supabase.co/storage/v1/object/public/racecontrol-custom-team-artwork/c79d13553d5d4cd0ac14dc0a2c02b4a0/lineups/f6d24785e92747739c752559b847ea9c/teams/6b8f7d14222e4eadbed6492d41403b80/logo/aa067ab69e4a740a32b4ca6c9fff9d5c99c6e1f00f0477481570f9b6f2ca4015.webp",
+      "accent": "#1D20FF",
+      "group": "Group B",
+      "carLiveryPath": null,
+      "logoPath": "assets/final-team-logos/performance-racing-f1.webp",
+      "registeredCount": 6,
+      "rosterSource": "https://server-dashboard.up.railway.app/cup/rosters"
+    },
+    "Feather Racing 2.0": {
+      "members": [
+        "BlackSpartan133",
+        "[VDR] Zebra",
+        "alsonso",
+        "Chewie631",
+        "Harrison",
+        "RedDragan",
+        "Victor"
+      ],
+      "logoUrl": "https://jxbdozxcskbaoodoipsx.supabase.co/storage/v1/object/public/racecontrol-custom-team-artwork/c79d13553d5d4cd0ac14dc0a2c02b4a0/lineups/f6d24785e92747739c752559b847ea9c/teams/e3d34ae382fd4d94b9cd4fc8a17be1b8/logo/c93f3dae9397c669287d82107c3e73abbbb77a35d1ce16ad88b70cb93636928f.webp",
+      "accent": "#ECE9FF",
+      "group": "Group B",
+      "carLiveryPath": null,
+      "logoPath": "assets/final-team-logos/feather-racing-2.0.webp",
+      "registeredCount": 7,
+      "rosterSource": "https://server-dashboard.up.railway.app/cup/rosters"
+    },
+    "Tall Wham Athletic Talent's": {
+      "members": [
+        "Ton1no (DefoDevilz)",
+        "DJTT",
+        "Honey_Badger",
+        "jaron1010.",
+        "Txsh"
+      ],
+      "logoUrl": "https://jxbdozxcskbaoodoipsx.supabase.co/storage/v1/object/public/racecontrol-custom-team-artwork/c79d13553d5d4cd0ac14dc0a2c02b4a0/lineups/f6d24785e92747739c752559b847ea9c/teams/85f1b2f9d6a4460b9b93ba90488583af/logo/eca1d782d6a7b3c3f055a6302c0d23fff93a6c7d7f4bfa7d7079680b34e22051.webp",
+      "accent": "#94FF44",
+      "group": "Group B",
+      "carLiveryPath": null,
+      "logoPath": "assets/final-team-logos/tall-wham-athletic-talents.webp",
+      "registeredCount": 5,
+      "rosterSource": "https://server-dashboard.up.railway.app/cup/rosters"
+    }
+  },
+  "rosterCapturedAtUtc": "2026-12-08T23:50:22.708510+00:00"
+}
